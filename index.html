@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Giáng Sinh Nhẹ Nhàng</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== INTRO OVERLAY ===================== -->
+  <div id="introOverlay" class="intro-overlay">
+
+    <!-- INTRO VIDEO STAGE -->
+    <div id="introVideoStage" class="intro-stage stage-video active">
+      <div class="intro-inner">
+        <video
+          id="introVideo"
+          class="intro-video"
+          preload="auto"
+          autoplay
+          muted
+          playsinline
+        >
+          <source src="assets/intro.mp4" type="video/mp4" />
+          Trình duyệt của bạn không hỗ trợ video.
+        </video>
+      </div>
+    </div>
+
+    <!-- POPUP SAU KHI VIDEO KẾT THÚC -->
+    <div id="introEnterPopup" class="intro-enter-popup">
+      <div class="intro-enter-box">
+        <h2></h2>
+        <p>
+          <br />
+         
+        </p>
+        <button id="enterSiteBtn" class="intro-btn primary">
+         Vào nhá hehe
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== HIỆU ỨNG NỀN ===================== -->
+
+  <!-- Tuyết rơi -->
+  <div class="snow"></div>
+
+  <!-- Ông già Noel bay ngang -->
+  <div class="santa-wrap">
+    <div class="santa">🎅🏻🛷✨</div>
+  </div>
+
+  <!-- Nhạc nền -->
+  <audio id="bgMusic" loop>
+    <source src="assets/christmas.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Nút bật/tắt nhạc -->
+  <div class="music-control">
+    <button id="musicToggle" class="btn-pill music-btn">
+      <span class="icon">🎵</span>
+      <span class="label">Bật nhạc</span>
+    </button>
+  </div>
+
+  <!-- ===================== MAIN PAGE ===================== -->
+  <div class="page app-hidden" id="mainPage">
+    <header>
+      <h1 class="hero-title">
+        <span class="hero-main">MERRY CHRISTMAS</span>
+        <span class="hero-shadow">MERRY CHRISTMAS</span>
+      </h1>
+      <p>Món quà nho nhỏ dành tặng bé Vy cute hehe</p>
+
+      <div class="countdown">
+        <span class="countdown-label">Còn lại đến Giáng sinh:</span>
+        <span id="countdownTimer">00 ngày 00:00:00</span>
+      </div>
+    </header>
+
+    <main class="scene">
+
+      <!-- TREE CARD -->
+      <section class="card tree-card interactive lights-on">
+        <div class="card-title">Góc cây thông</div>
+        <div class="card-subtitle">Cây thông Giáng sinh</div>
+        <p class="card-text">
+          Cây thông nhỏ với đèn, sao và vài trái châu lấp lánh.
+          Một góc ấm áp dành riêng cho đêm Noel.
+        </p>
+
+        <div class="tree-wrapper">
+          <div class="tree">
+            <div class="tree-star">★</div>
+            <div class="tree-layer layer1"></div>
+            <div class="tree-layer layer2"></div>
+            <div class="tree-layer layer3"></div>
+            <div class="tree-trunk"></div>
+
+            <div class="lights-row row1">
+              <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+            </div>
+            <div class="lights-row row2">
+              <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+            </div>
+            <div class="lights-row row3">
+              <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+            </div>
+
+            <div class="ornament o1"></div>
+            <div class="ornament o2"></div>
+            <div class="ornament o3"></div>
+            <div class="ornament o4"></div>
+          </div>
+        </div>
+
+        <div class="hint"><span>🎄</span> Di chuột vào thẻ, cây thông sẽ nổi bật hơn.</div>
+      </section>
+
+      <!-- LETTER CARD -->
+      <section class="card letter-card interactive" id="letterCard">
+        <div class="card-title">Bức thư nhỏ</div>
+        <div class="card-subtitle">Nhấn để đọc lời chúc</div>
+        <p class="card-text">
+          Có một bức thư Giáng sinh đang chờ em bé mở ra.
+          Hãy nhấn vào chiếc phong bì bên dưới để đọc trọn vẹn.
+        </p>
+        <div class="letter-visual">
+          <div class="envelope">
+            <div class="envelope-inner">
+              <div class="letter-inner-header">To:công chúa Tường Vy</div>
+              <div class="letter-inner-body">
+                Giáng sinh năm nay rất vui, cảm ơn vì em đã đến bên anh...
+              </div>
+            </div>
+            <div class="seal">💌</div>
+          </div>
+        </div>
+        <div class="hint"><span>📨</span> Click phong bì để mở thư.</div>
+      </section>
+
+      <!-- GIFT CARD -->
+      <section class="card gift-card interactive">
+        <div class="card-title">Món quà bí mật</div>
+        <div class="card-subtitle">Nhấn để mở video</div>
+        <p class="card-text">
+          Khi em nhấn mở hộp quà, em sẽ xem được một đoạn video nhỏ.
+        </p>
+        <div class="gift-wrapper">
+          <div class="gift" id="giftBox">
+            <div class="gift-box"></div>
+            <div class="gift-lid"></div>
+            <div class="gift-ribbon"></div>
+          </div>
+        </div>
+        <div class="hint"><span>🎁</span> Nhấn vào hộp quà để mở video.</div>
+      </section>
+
+      <!-- SNOW GLOBE CARD -->
+      <section class="card globe-card interactive">
+        <div class="card-title">Quả cầu tuyết kỷ niệm</div>
+        <div class="card-subtitle">Một khoảnh khắc để nhớ</div>
+        <p class="card-text">
+          Bên trong quả cầu tuyết này là một đoạn ký ức nhỏ.
+        </p>
+        <div class="globe-wrapper">
+          <div class="globe" id="snowGlobe">
+            <div class="globe-inner">
+              <div class="globe-snowflake"></div>
+              <div class="globe-snowflake"></div>
+              <div class="globe-snowflake"></div>
+              <div class="globe-snowflake"></div>
+              <div class="globe-snowflake"></div>
+              <div class="globe-snowflake"></div>
+              <div class="globe-snowflake"></div>
+              <div class="globe-snowflake"></div>
+            </div>
+            <div class="globe-house"></div>
+            <div class="globe-base"></div>
+          </div>
+        </div>
+        <div class="hint"><span>❄️</span> Nhấn vào quả cầu tuyết để xem video.</div>
+      </section>
+
+    </main>
+
+    <footer>
+      Design by Châu, dear Vy 🎄
+    </footer>
+  </div>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- LETTER MODAL -->
+  <div class="letter-modal" id="letterModal">
+    <div class="letter-content">
+      <button class="close-btn" id="closeLetterBtn">&times;</button>
+      <h2><span>💌</span> Lời chúc giáng sinh gửi bé ❤️❤️</h2>
+      <div class="letter-meta">
+        Àn nhon ha xê ô
+      </div>
+      <div class="letter-body">
+      Mùa Giáng Sinh năm nay anh được ở bên em.
+      Anh xin lỗi vì trước đó anh đã làm em buồn nhiều lần, anh biết anh không hoàn hảo và có những lúc anh cư xử không đúng. Nhưng anh thật sự rất trân trọng những khoảnh khắc được ở bên em, được chăm sóc và yêu thương em.
+
+      Cảm ơn em vì đã bước vào cuộc sống của anh, mang theo sự yêu thương và cả những điều giản đơn. Ở bên em, anh học được cách lắng nghe nhiều hơn, kiên nhẫn hơn và trân trọng từng khoảnh khắc nhỏ bé mà trước đây anh từng bỏ qua.
+
+      Noel này, anh không mong gì ngoài việc em bé luôn khỏe mạnh, không còn bị đau bao tử nhiều nữa, sẽ luôn cười thật nhiều và luôn cảm thấy được yêu thương — không chỉ trong hôm nay mà cả những ngày về sau. Có thể chặng đường phía trước của tụi mình còn dài và nhiều khó khăn, nhưng anh vẫn mong được nắm tay em đi thêm nhiều cái noel nữa.
+      Chúc em một mùa Giáng Sinh an lành, ấm áp và ngập tràn yêu thương.
+
+      Anh yêu em — hôm nay, ngày mai và cả những ngày sau nữa.
+      </div>
+      <div class="letter-sign">
+        &mdash; MERRY CHRISTMAS my angel 🎄
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFT VIDEO MODAL -->
+  <div class="video-modal" id="giftVideoModal">
+    <div class="video-content">
+      <button class="close-btn video-close-btn" id="closeGiftVideoBtn">&times;</button>
+      <h2 class="video-title">🎁 Video bí mật dành cho bạn</h2>
+      <div class="video-wrapper">
+        <video id="giftVideo" controls playsinline>
+          <source src="assets/memory-video.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBE VIDEO MODAL -->
+  <div class="video-modal" id="globeVideoModal">
+    <div class="video-content">
+      <button class="close-btn video-close-btn" id="closeGlobeVideoBtn">&times;</button>
+      <h2 class="video-title">❄️ Video kỷ niệm trong quả cầu tuyết</h2>
+      <div class="video-wrapper">
+        <video id="globeVideo" controls playsinline>
+          <source src="assets/gift-video.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
